@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* Side-by-side text needs width and a landscape shape; portrait screens crop the footage. */
+@custom-variant wide (@media (min-width: 48rem) and (min-aspect-ratio: 1/1));
+
+:root {
+  --background: #061A2B;
+  --foreground: #EEF1F2;
+  --signal-amber: #F2B33D;
+  --container-rust: #C4553A;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-amber: var(--signal-amber);
+  --color-rust: var(--container-rust);
+  --font-sans: var(--font-archivo), sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), monospace;
+}
+
+/* 
+  Known trap: Never put overflow-x: hidden on html or body:
+  it breaks position: sticky and the hero scrolls away.
+  Use body { overflow-x: clip; }
+*/
+body {
+  background: #061A2B;
+  color: #EEF1F2;
+  font-family: var(--font-archivo), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: clip;
+}
+
+/* Custom smooth easing tokens */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--signal-amber);
+  outline-offset: 3px;
+}
